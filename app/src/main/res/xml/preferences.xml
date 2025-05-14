@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        app:key="text_category"
+        app:title="@string/text_settings">
+
+        <ListPreference
+            app:defaultValue="sans"
+            app:entries="@array/font_names"
+            app:entryValues="@array/font_values"
+            app:key="default_font"
+            app:title="@string/default_font"
+            app:useSimpleSummaryProvider="true" />
+
+        <SeekBarPreference
+            app:defaultValue="18"
+            app:key="default_text_size"
+            android:max="48"
+            android:min="8"
+            app:showSeekBarValue="true"
+            app:title="@string/default_text_size" />
+
+        <ListPreference
+            app:defaultValue="#000000"
+            app:entries="@array/color_names"
+            app:entryValues="@array/color_values"
+            app:key="default_text_color"
+            app:title="@string/default_text_color"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="image_category"
+        app:title="@string/image_settings">
+
+        <SeekBarPreference
+            app:defaultValue="800"
+            app:key="default_image_width"
+            android:max="1200"
+            android:min="400"
+            app:showSeekBarValue="true"
+            app:title="@string/default_image_width" />
+
+        <ListPreference
+            app:defaultValue="#FFFFFF"
+            app:entries="@array/color_names"
+            app:entryValues="@array/color_values"
+            app:key="default_bg_color"
+            app:title="@string/default_bg_color"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="storage_category"
+        app:title="@string/storage_settings">
+
+        <Preference
+            app:key="storage_location"
+            app:title="@string/storage_location"
+            app:summary="@string/storage_location_summary" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="save_text_copy"
+            app:summary="@string/save_text_copy_summary"
+            app:title="@string/save_text_copy" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:key="about_category"
+        app:title="@string/about">
+
+        <Preference
+            app:key="version"
+            app:title="@string/version"
+            app:summary="1.0.0" />
+
+        <Preference
+            app:key="licenses"
+            app:title="@string/licenses"
+            app:summary="@string/licenses_summary" />
+
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

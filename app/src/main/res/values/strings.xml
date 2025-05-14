@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gadfly</string>
+    <string name="app_description">将长文本内容导出为自定义图片</string>
+    <string name="app_logo">应用图标</string>
+    <string name="new_document">新建文档</string>
+    <string name="open_document">打开文档</string>
+    <string name="settings">设置</string>
+    <string name="version_info">版本 1.0.0</string>
+
+    <!-- 文本编辑器界面 -->
+    <string name="enter_text_here">在此输入文本…</string>
+    <string name="font">字体</string>
+    <string name="text_size">字号</string>
+    <string name="text_color">文字颜色</string>
+    <string name="bg_color">背景颜色</string>
+    <string name="image_width">图片宽度：</string>
+    <string name="next_pagination">预览与保存</string>
+
+    <!-- 分页预览界面 -->
+    <string name="pagination_instructions">以下是根据分页标记生成的页面预览，点击页面可以编辑内容。</string>
+    <string name="insert_page_break_here">在此处分页</string>
+    <string name="back_to_edit">返回编辑</string>
+    <string name="save_images">保存为图片</string>
+    <string name="page_preview">页面预览</string>
+    <string name="delete_break">合并页面</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+
+    <!-- 设置 -->
+    <string name="text_settings">文本设置</string>
+    <string name="default_font">默认字体</string>
+    <string name="default_text_size">默认字号</string>
+    <string name="default_text_color">默认文字颜色</string>
+    <string name="image_settings">图像设置</string>
+    <string name="default_image_width">默认图片宽度</string>
+    <string name="default_bg_color">默认背景颜色</string>
+    <string name="storage_settings">存储设置</string>
+    <string name="storage_location">存储位置</string>
+    <string name="storage_location_summary">选择图片保存位置</string>
+    <string name="save_text_copy">保存文本副本</string>
+    <string name="save_text_copy_summary">在保存图片的同时保存原始文本</string>
+    <string name="about">关于</string>
+    <string name="version">版本</string>
+    <string name="licenses">开源许可</string>
+    <string name="licenses_summary">查看开源许可信息</string>
+
+    <!-- 菜单项 -->
+    <string name="action_settings">设置</string>
+    <string name="first_fragment_label">第一页面</string>
+    <string name="second_fragment_label">第二页面</string>
+
+    <!-- 字体数组 -->
+    <string-array name="font_names">
+        <item>无衬线</item>
+        <item>衬线</item>
+        <item>等宽</item>
+        <item>草书</item>
+    </string-array>
+
+    <string-array name="font_values">
+        <item>sans</item>
+        <item>serif</item>
+        <item>monospace</item>
+        <item>cursive</item>
+    </string-array>
+
+    <!-- 颜色数组 -->
+    <string-array name="color_names">
+        <item>黑色</item>
+        <item>白色</item>
+        <item>红色</item>
+        <item>绿色</item>
+        <item>蓝色</item>
+        <item>黄色</item>
+    </string-array>
+
+    <string-array name="color_values">
+        <item>#000000</item>
+        <item>#FFFFFF</item>
+        <item>#FF0000</item>
+        <item>#00FF00</item>
+        <item>#0000FF</item>
+        <item>#FFFF00</item>
+    </string-array>
+</resources>
