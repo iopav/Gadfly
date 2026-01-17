@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2e6e76;
+  --color-accent: #d4a76a;
+  --color-background-light: #f7f7f7;
+  --color-background-dark: #0f0f0f;
+  --color-surface-dark: #1a1a1a;
+  --color-panel-dark: #2c3d3f;
+  --color-accent-gold: #d4a76a;
+  
+  --font-display: Epilogue, sans-serif;
+  --font-body: Manrope, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background-light);
+  color: rgb(15 23 42);
+}
+
+body.dark {
+  background-color: var(--color-background-dark);
+  color: rgb(241 245 249);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.page-break-line {
+  background-image: linear-gradient(to right, #2e6e76 50%, transparent 50%);
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+}
+
+.ios-switch {
+  position: relative;
+  display: inline-flex;
+  height: 1.5rem;
+  width: 2.75rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  border-radius: 9999px;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.ios-switch:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* 导出时隐藏 UI 元素 */
+.export-hidden {
+  visibility: hidden;
+}
+
