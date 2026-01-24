@@ -4,7 +4,7 @@ import { AppState, PaginationPreset, StyleConfig, WatermarkConfig } from '../typ
 import { formatPagination, base64ToBlob } from '../utils/helpers';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
-import html2canvas from 'html2canvas';
+import { toPng } from 'html-to-image';
 import JSZip from 'jszip';
 
 interface Step3ExportProps {
@@ -107,8 +107,12 @@ const PreviewItem = React.forwardRef<HTMLDivElement, {
           style={{ 
             paddingTop: style.snapCenter ? '40px' : `${40 + style.offsetY}px`,
             paddingBottom: '40px',
-            paddingLeft: `${style.padding + (style.snapCenter ? 0 : style.offsetX)}px`,
-            paddingRight: `${style.padding - (style.snapCenter ? 0 : style.offsetX)}px`,
+            paddingLeft: style.alignment === 'center'
+              ? `${style.padding}px`
+              : `${style.padding + (style.snapCenter ? 0 : style.offsetX)}px`,
+            paddingRight: style.alignment === 'center'
+              ? `${style.padding}px`
+              : `${style.padding - (style.snapCenter ? 0 : style.offsetX)}px`,
             boxSizing: 'border-box'
           }}
         >
@@ -127,7 +131,17 @@ const PreviewItem = React.forwardRef<HTMLDivElement, {
                 fontFamily: style.fontFamily,
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-word',
-                lineHeight: '1.6'
+                lineHeight: '1.6',
+                letterSpacing: '0.02em',
+                wordSpacing: '0.05em',
+                textIndent: '0',
+                verticalAlign: 'baseline',
+                fontStyle: 'normal',
+                fontVariant: 'normal'
+              } as React.CSSProperties & {
+                textRendering?: string;
+                WebkitFontSmoothing?: string;
+                MozOsxFontSmoothing?: string;
               }}
               dangerouslySetInnerHTML={{ __html: content }}
             />
@@ -165,43 +179,73 @@ const Step3Export: React.FC<Step3ExportProps> = ({
     const element = pageRefs.current[index];
     if (!element) return '';
 
-    // 克隆元素以避免修改原始DOM
+    // 克隆元素
     const clone = element.cloneNode(true) as HTMLElement;
     
-    // 创建临时容器并添加到DOM中（必须在DOM中才能被html2canvas正确处理）
+    // 创建临时容器
     const tempContainer = document.createElement('div');
     tempContainer.style.position = 'absolute';
     tempContainer.style.left = '-9999px';
     tempContainer.style.top = '-9999px';
     tempContainer.style.width = `${style.canvasWidth}px`;
+    tempContainer.style.backgroundColor = style.backgroundColor;
     document.body.appendChild(tempContainer);
     
-    // 移除clone上的所有transform和scale
+    // 移除缩放变换
     clone.style.transform = 'none';
     clone.style.width = `${style.canvasWidth}px`;
+    clone.style.height = 'auto';
+
+    const scaledNodes = clone.querySelectorAll<HTMLElement>('[style*="transform: scale"]');
+    scaledNodes.forEach((node) => {
+      node.style.transform = 'none';
+      node.style.width = `${style.canvasWidth}px`;
+      node.style.height = 'auto';
+    });
     
-    // 移除"Design Space"标签（编辑界面的提示，不应出现在导出图片中）
+    // 移除 Design Space 标签
     const designSpaceLabel = clone.querySelector('span:not(.material-symbols-outlined)');
     if (designSpaceLabel && designSpaceLabel.textContent?.includes('Design Space')) {
       designSpaceLabel.remove();
     }
     
-    tempContainer.appendChild(clone);
-    
-    const canvas = await html2canvas(clone, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: style.backgroundColor,
-      logging: false,
-      allowTaint: true,
-      width: style.canvasWidth,
-      windowWidth: style.canvasWidth
+    // 简化排版：用 html-to-image 时直接使用浏览器排版，无需额外补偿
+    const textContainers = clone.querySelectorAll<HTMLElement>('div[style*="whiteSpace"], [class*="break-words"]');
+    textContainers.forEach((textNode) => {
+      // 移除可能干扰的 Tailwind 类
+      textNode.classList.remove('leading-relaxed');
     });
+    
+    tempContainer.appendChild(clone);
+
+    // 临时禁用远程字体 stylesheet，避免 html-to-image 再次发起网络请求导致阻塞
+    const fontLinks = Array.from(document.querySelectorAll<HTMLLinkElement>('link[href*="fonts.googleapis.com"]'));
+    const previousStates = fontLinks.map((el) => ({ el, disabled: el.disabled, media: el.media }));
+    fontLinks.forEach((el) => {
+      el.disabled = true;
+      el.media = 'print';
+    });
+
+    let dataUrl = '';
+    try {
+      // 使用 PNG 保持高质量
+      dataUrl = await toPng(clone, {
+        pixelRatio: 2,
+        width: style.canvasWidth,
+        backgroundColor: style.backgroundColor
+      });
+    } finally {
+      // 恢复字体 link 状态，保证界面字体不受影响
+      previousStates.forEach(({ el, disabled, media }) => {
+        el.disabled = disabled;
+        el.media = media;
+      });
+    }
 
     // 清理临时容器
     document.body.removeChild(tempContainer);
     
-    return canvas.toDataURL('image/png');
+    return dataUrl;
   };
 
   const saveToDevice = async (dataUrl: string, filename: string): Promise<boolean> => {

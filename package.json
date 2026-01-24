@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "android": "npm run build && npx cap sync android && npx cap open android",
+    "sync": "npm run build && npx cap sync"
   },
   "dependencies": {
     "@capacitor-community/media": "^9.0.0",
@@ -14,6 +16,7 @@
     "@capacitor/app": "^8.0.0",
     "@capacitor/core": "^8.0.1",
     "@capacitor/filesystem": "^8.0.0",
+    "html-to-image": "^1.11.13",
     "html2canvas": "^1.4.1",
     "jszip": "^3.10.1",
     "react": "^19.2.3",
